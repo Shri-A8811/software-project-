@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* 1. Primitive & Surface Palette — Agrarian Precision Telemetry */
+    --surface-canvas: #F5F4EE;
+    --surface-paper: #FFFFFF;
+    --surface-subtle: #ECEAE1;
+    --surface-rail: #10241B;
+    --surface-rail-hover: #183628;
+    --surface-rail-active: #1E4432;
+
+    /* 2. Ink Tokens (WCAG AA >= 4.5:1) */
+    --ink-primary: #122119;
+    --ink-secondary: #43574C;
+    --ink-muted: #64756B;
+    --ink-on-dark: #F2F5F2;
+    --ink-on-dark-muted: #A9BEB2;
+
+    /* 3. Brand & Role Accents */
+    --brand-primary: #14532D;
+    --brand-primary-hover: #166534;
+    --brand-emerald: #15803D;
+    --brand-harvest: #B45309;
+    --brand-cobalt: #1D4ED8;
+
+    /* 4. Borders */
+    --border-subtle: #E2DFD3;
+    --border-strong: #CCC7B6;
+
+    /* 5. Semantic Status Tokens */
+    --status-ok-bg: #ECFDF5;
+    --status-ok-text: #065F46;
+    --status-ok-border: #A7F3D0;
+
+    --status-warn-bg: #FFFBEB;
+    --status-warn-text: #92400E;
+    --status-warn-border: #FDE68A;
+
+    --status-danger-bg: #FEF2F2;
+    --status-danger-text: #991B1B;
+    --status-danger-border: #FECACA;
+
+    --status-info-bg: #EFF6FF;
+    --status-info-text: #1E40AF;
+    --status-info-border: #BFDBFE;
+
+    --status-neutral-bg: #F3F4F6;
+    --status-neutral-text: #374151;
+    --status-neutral-border: #D1D5DB;
+
+    /* 6. Typography & Layout */
+    --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --header-height: 64px;
+  }
+
+  html {
+    scroll-padding-top: var(--header-height);
+    font-size: 15px;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-emerald);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.bg-agro-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 83, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 83, 45, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-hatch-offshift {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(100, 117, 107, 0.07),
+    rgba(100, 117, 107, 0.07) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.bg-sunlit-field {
+  background-color: #FAF7EE;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 78% 14%, rgba(251, 191, 36, 0.16), transparent 62%),
+    radial-gradient(ellipse 65% 55% at 15% 88%, rgba(21, 128, 61, 0.08), transparent 60%),
+    linear-gradient(180deg, #FAF7EE 0%, #F5F1E4 100%);
+}
+
+@keyframes cropSwayGentle {
+  0%, 100% {
+    transform: rotate(-2.1deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes cropSwayDeep {
+  0%, 100% {
+    transform: rotate(-3.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.4deg) translateY(-1px);
+  }
+}
+
+@keyframes sunMoteDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0) scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+@keyframes fieldBreath {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(-4px, -2px, 0);
+  }
+}
+
+@keyframes pathFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-crop-gentle {
+  animation: cropSwayGentle var(--sway-dur, 5.9s) ease-in-out var(--sway-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-crop-deep {
+  animation: cropSwayDeep var(--sway-dur, 7.3s) ease-in-out var(--sway-delay, -1.7s) infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-sun-mote {
+  animation: sunMoteDrift var(--mote-dur, 8.3s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-field-breath {
+  animation: fieldBreath 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-path-flow {
+  animation: pathFlow 2.6s linear infinite;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
