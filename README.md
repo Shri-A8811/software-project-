@@ -2,11 +2,52 @@
 
 > **“Optimizing Agro-Processing Supply Chains to Minimize Post-Harvest Losses and Machinery Downtime.”**
 
-AgroFlow is a full-stack, enterprise-grade agricultural processing and supply chain management web application built strictly in accordance with the specifications in `SYSTEM ARCHITECTURE AND DESIGN_2 (1).pdf`.
+AgroFlow is a full-stack, enterprise-grade agricultural processing and supply chain management web application built strictly in accordance with the harmonized SRS specifications in `docs/Agro_Processing_SRS_Fixed.md` and `docs/Agro_Processing_SRS_Fixed.pdf`.
 
 ---
 
-## 1. Architectural Architecture & UML Mapping
+## Project Structure
+
+```text
+MDM/
+├── .env.example                    # Sample environment variables (backend & frontend)
+├── .gitignore                      # Root ignore rules (venvs, node_modules, DBs, exports)
+├── README.md
+├── docs/
+│   ├── Agro_Processing_SRS_Fixed.md
+│   └── Agro_Processing_SRS_Fixed.pdf
+├── backend/
+│   ├── alembic/                    # Alembic migration scaffold
+│   ├── alembic.ini
+│   ├── requirements.txt
+│   ├── app/
+│   │   ├── main.py                 # FastAPI application entrypoint
+│   │   ├── api/                    # Versioned API router, dependencies & endpoints
+│   │   ├── core/                   # Settings, SQLAlchemy DB setup, JWT security, utils
+│   │   ├── models/                 # SQLAlchemy ORM models
+│   │   ├── modules/                # Domain service packages & scheduling engine
+│   │   ├── schemas/                # Pydantic request/response schemas
+│   │   └── services/               # File storage service (CSV/PDF exports)
+│   ├── scripts/                    # Database seeding & SRS PDF generator
+│   └── tests/                      # Pytest API & integration test suite
+└── frontend/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.ts
+    └── src/
+        ├── components/             # Shared UI primitives, modals, toasts
+        ├── context/                # AuthContext
+        ├── layouts/                # Role-aware DashboardLayout
+        ├── pages/                  # Landing, auth, and operational views
+        ├── services/               # Axios API client
+        ├── test/                   # Vitest + React Testing Library specs
+        ├── types/                  # TypeScript domain interfaces
+        └── utils/                  # Formatting helpers
+```
+
+---
+
+## 1. System Architecture & UML Mapping
 
 The application preserves the logical services, physical deployment nodes, and package boundaries specified in the architecture document:
 
@@ -62,9 +103,10 @@ The database comes pre-seeded with realistic operational accounts:
 
 | Role | Email | Password | Details |
 |---|---|---|---|
-| **Farmer** | `farmer@agroflow.io` | `Password123!` | John Miller — Green Valley Agro Farms (120 acres) |
-| **Factory Manager** | `manager@agroflow.io` | `Password123!` | Sarah Jenkins — Operations & Scheduling Lead |
-| **Maintenance Team** | `maintenance@agroflow.io` | `Password123!` | Alex Rivera — Senior Electro-Mechanical Technician |
+| **Farmer** | `farmer@agroflow.io` | `Password123!` | Rajesh Patil — Sahyadri Agro Farms (12.5 acres, Baramati, Pune) |
+| **Farmer (2nd tenant)** | `clara.farmer@agroflow.io` | `Password123!` | Meera Kulkarni — Deccan Organic Orchards (8.5 acres, Nashik) |
+| **Factory Manager** | `manager@agroflow.io` | `Password123!` | Ananya Deshmukh — Operations & Processing Scheduling |
+| **Maintenance Team** | `maintenance@agroflow.io` | `Password123!` | Vikram Singh — Electro-Mechanical & Industrial Hydraulic Systems |
 
 > **Tip**: You can also use the **1-Click Role Sandbox** buttons directly on the public landing page to instantly test any role without manual typing.
 
@@ -85,18 +127,36 @@ The database comes pre-seeded with realistic operational accounts:
 
 ## 5. Quick Start (Windows PowerShell)
 
-### Step 1. Initialize Database & Seed Demo Data
+### Step 1. Configure Environment Variables (Optional)
+```powershell
+Copy-Item .env.example .env
+```
+Edit `.env` as needed (recommended for production: set a strong `SECRET_KEY` and optionally `STAFF_INVITE_CODE`).
+
+### Step 2. Install Dependencies & Seed Demo Data
+
+**Backend Setup:**
 ```powershell
 cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python scripts/seed.py
 ```
+> **Note**: Tables are initialized automatically on startup via SQLAlchemy and `scripts/seed.py`. Alembic is scaffolded under `backend/alembic/` for future migrations.
 
-### Step 2. Run Automated Test Suites
+**Frontend Setup:**
+```powershell
+cd frontend
+npm install
+```
+
+### Step 3. Run Automated Test Suites
 
 **Run Backend Tests:**
 ```powershell
 cd backend
-pytest tests/test_api.py -v
+.\.venv\Scripts\python.exe -m pytest tests/test_api.py -v
 ```
 
 **Run Frontend Tests:**
@@ -105,12 +165,12 @@ cd frontend
 npm test
 ```
 
-### Step 3. Launch the Application
+### Step 4. Launch the Application
 
 **Terminal 1 — Start Backend Server:**
 ```powershell
 cd backend
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 *Backend runs at: [http://127.0.0.1:8000](http://127.0.0.1:8000)*  
 *Interactive Swagger UI: [http://127.0.0.1:8000/api/v1/docs](http://127.0.0.1:8000/api/v1/docs)*
