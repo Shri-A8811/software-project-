@@ -22,8 +22,14 @@ class Settings(BaseSettings):
     
     # File Storage path for reports, documents, exports (matching UML Deployment diagram File Storage node)
     STORAGE_DIR: str = os.getenv("STORAGE_DIR", "./storage_uploads")
-    
+
+    # Unified deployment: serve built frontend SPA from FastAPI when enabled
+    SERVE_FRONTEND: bool = False
+    FRONTEND_DIST_DIR: str = ""
+
     # CORS
+    CORS_ORIGINS: str = ""
+    CORS_ORIGIN_REGEX: str = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
     BACKEND_CORS_ORIGINS: List[str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -32,6 +38,15 @@ class Settings(BaseSettings):
         "http://localhost:8000",
         "http://127.0.0.1:8000"
     ]
+
+    @property
+    def cors_origins_list(self) -> List[str]:
+        origins = list(self.BACKEND_CORS_ORIGINS)
+        for item in self.CORS_ORIGINS.split(","):
+            cleaned = item.strip().rstrip("/")
+            if cleaned and cleaned not in origins:
+                origins.append(cleaned)
+        return origins
 
     model_config = SettingsConfigDict(
         case_sensitive=True,

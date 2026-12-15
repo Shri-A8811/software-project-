@@ -21,7 +21,20 @@ import {
   AuditLogEntry,
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+function resolveApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_URL || '').trim();
+  if (configured) {
+    if (configured.startsWith('/')) {
+      return configured.replace(/\/+$/, '');
+    }
+    const withScheme = /^https?:\/\//i.test(configured) ? configured : `https://${configured}`;
+    const trimmed = withScheme.replace(/\/+$/, '');
+    return /\/api\/v\d+$/i.test(trimmed) ? trimmed : `${trimmed}/api/v1`;
+  }
+  return import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '/api/v1';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

@@ -10,9 +10,12 @@ AgroFlow is a full-stack, enterprise-grade agricultural processing and supply ch
 
 ```text
 MDM/
+├── .dockerignore                   # Docker build context exclusions
 ├── .env.example                    # Sample environment variables (backend & frontend)
 ├── .gitignore                      # Root ignore rules (venvs, node_modules, DBs, exports)
+├── Dockerfile                      # Multi-stage build (Vite frontend + FastAPI backend)
 ├── README.md
+├── render.yaml                     # Render Blueprint for free auto-deploying full-stack hosting
 ├── docs/
 │   ├── Agro_Processing_SRS_Fixed.md
 │   └── Agro_Processing_SRS_Fixed.pdf
@@ -184,7 +187,21 @@ npm run dev
 
 ---
 
-## 6. API Endpoints Overview
+## 6. Deployment (Free Auto-Deploy on Render)
+
+AgroFlow includes a multi-stage [`Dockerfile`](Dockerfile) and a [`render.yaml`](render.yaml) Blueprint that build and serve **both** the React/Vite frontend and FastAPI backend together as a single free-tier web service with automatic redeploys on every `git push` to `main`.
+
+1. Open the 1-Click Render Blueprint link:  
+   **[Deploy to Render](https://render.com/deploy?repo=https://github.com/Shri-A8811/software-project-)**
+2. Sign in with GitHub, review the `agroflow-app` Blueprint (`plan: free`, `autoDeployTrigger: commit`), and click **Apply**.
+
+After initial setup, any commit pushed to `main` automatically rebuilds and redeploys both backend and frontend without manual steps.
+
+> **Optional persistent PostgreSQL:** On Render's free tier, local SQLite (`agrofam.db`) resets on redeploy and automatically re-seeds demo data on startup. To persist data across deploys for free, create a PostgreSQL database on [Neon](https://neon.tech) or [Supabase](https://supabase.com) and set `DATABASE_URL` in Render's **Environment** tab.
+
+---
+
+## 7. API Endpoints Overview
 
 - **Authentication**:
   - `POST /api/v1/auth/register` — Create user and role profile
